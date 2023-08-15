@@ -1,10 +1,8 @@
 {
-    "name": "bolt/project",
     "type": "project",
-    "description": "Bolt 5 standard project skeleton",
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
-        "php": "^8.0",
+        "php": ">=8.0.30",
         "bobdenotter/configuration-notices": "^1.4",
         "bobdenotter/weatherwidget": "^1.1",
         "bolt/article": "^2.1",
@@ -14,7 +12,8 @@
         "bolt/redactor": "^2.1",
         "bolt/themes": "^3.5",
         "nelmio/security-bundle": "^2.12",
-        "symfony/flex": "^2.2"
+        "symfony/flex": "^2.2",
+        "symfony/mercure-bundle": "^0.3.7"
     },
     "minimum-stability": "beta",
     "prefer-stable": true,
@@ -43,7 +42,8 @@
         "public-dir": "public",
         "symfony": {
             "allow-contrib": true,
-            "require": "^5.1"
+            "require": "^5.1",
+            "docker": true
         }
     },
     "autoload": {
@@ -86,7 +86,7 @@
             "symfony/flex": true
         },
         "platform":{
-            "php":"8.0"
+            "php":"8.2.8"
         }
     }
 }
