@@ -32,16 +32,6 @@ if [ "$1" = 'php-fpm' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 		echo 0 > initialize.lock
 
 		mkdir -p public/files public/theme public/thumbs var/cache var/log
-		# setfacl does not work: gives error "... setfacl: /path/to/file: Operation not supported"
-		#setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX config public/files public/theme public/thumbs var ; RETURN_CODE=_1$?
-		#setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX config public/files public/theme public/thumbs var; RETURN_CODE_2=$?
-		# But changing ownership seems to do the job
-		chown -R 100999:100881 config public/files public/theme public/thumbs var
-		# Manually it can be done using:
-		# docker compose run --rm php chown -R $(id -u):www-data config public/files public/theme public/thumbs var
-
-		echo "RETURN_CODE: $RETURN_CODE"
-		echo "RETURN_CODE_2: $RETURN_CODE_2"
 
 		if grep -q ^DATABASE_URL= .env; then
 			echo "To finish the installation please press Ctrl+C to stop Docker Compose and run: docker compose up --build --wait"
@@ -99,8 +89,8 @@ if [ "$1" = 'php-fpm' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 		fi
 	fi
 
-	setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX var
-	setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX var
+	setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX config public/files public/theme public/thumbs var ; RETURN_CODE=_1$?
+	setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX config public/files public/theme public/thumbs var; RETURN_CODE_2=$?
 fi
 
 exec docker-php-entrypoint "$@"
