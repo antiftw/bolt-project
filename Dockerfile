@@ -92,7 +92,8 @@ COPY --link docker/php/conf.d/app.prod.ini $PHP_INI_DIR/conf.d/
 
 # prevent the reinstallation of vendors at every changes in the source code
 COPY --link composer.* symfony.* ./
-	composer install --prefer-dist --no-dev --no-scripts --no-progress --no-suggest \
+RUN set -eux; \
+    composer install --prefer-dist --no-dev --no-scripts --no-progress --no-suggest \
 	composer clear-cache
 
 # copy sources
