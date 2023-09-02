@@ -1,37 +1,6 @@
 version: "3.4"
 
 services:
-  # Caddy Docker Proxy - reverse proxy with automatic HTTPS
-  caddy:
-    image: lucaslorentz/caddy-docker-proxy:ci-alpine
-    container_name: caddy.proxy
-    ports:
-      - 80:80
-      - 443:443
-    environment:
-      - CADDY_INGRESS_NETWORKS=caddy
-    networks:
-      - caddy
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - caddy_data:/data
-    restart: unless-stopped
-  
-  # Baikal webserver for caldav/carddav
-  baikal:
-    image: ckulka/baikal:nginx
-    container_name: baikal.webdav
-    restart: always
-    networks:
-      - caddy
-    labels:
-      caddy: dav.antiftw.nl
-      caddy.reverse_proxy: "{{upstreams 80}}"
-    volumes:
-      - ./baikal/config:/var/www/baikal/config
-      - ./baikal/data:/var/www/baikal/Specific
-  
-  
   php:
     image: ${IMAGES_PREFIX:-}app-php
     container_name: app.php
@@ -66,7 +35,6 @@ services:
       MERCURE_URL: ${CADDY_MERCURE_URL:-http://caddy/.well-known/mercure}
       APP_SECRET: ${APP_SECRET}
       #MERCURE_JWT_SECRET: ${CADDY_MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}
-  
   
   api:
     image: ${IMAGES_PREFIX:-}app-caddy
