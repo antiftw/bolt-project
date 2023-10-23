@@ -43,8 +43,7 @@ Vagrantfile
 appveyor.yml
 
 ###> Docker ###
-docker-compose.override.yml
-docker-compose.override.yaml
+
 ###< Docker ###
 ###> symfony/framework-bundle ###
 /.env.local
