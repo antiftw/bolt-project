@@ -14,7 +14,9 @@
         "bolt/redactor": "^2.1",
         "bolt/themes": "^3.5",
         "nelmio/security-bundle": "^2.12",
-        "symfony/flex": "^2.2"
+        "symfony/flex": "^2.2",
+        "lexik/jwt-authentication-bundle": "^2.19",
+        "gesdinet/jwt-refresh-token-bundle": "^1.1"
     },
     "minimum-stability": "beta",
     "prefer-stable": true,

@@ -1,0 +1,14 @@
+gesdinet_jwt_refresh_token:
+    refresh_token_class: App\Entity\RefreshToken
+    ttl: 2592000 # 30 days
+    ttl_update: true
+    ## Put the refresh token in the cookie
+    ## requires altering the request to read the cookie: https://github.com/markitosgv/JWTRefreshTokenBundle/issues/132#issuecomment-461333191
+#    cookie:
+#        enabled: true
+#        same_site: lax               # default value
+#        path: /                      # default value
+#        domain: null                 # default value
+#        http_only: true              # default value
+#        secure: true                 # default value
+#        remove_token_from_body: true # default value

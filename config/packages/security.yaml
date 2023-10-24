@@ -26,7 +26,17 @@ security:
         
         api:
             pattern: ^/api
-            http_basic: ~
+            stateless: true
+            entry_point: jwt
+            json_login:
+                check_path: /api/login # or, if you have defined a route for your login path, the route name you used
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+            refresh_jwt:
+                check_path: api_token_refresh
+            jwt: ~
+            logout:
+                path: api_token_invalidate
         
         main:
             pattern: ^/
