@@ -22,8 +22,7 @@ services:
       MERCURE_URL: ${CADDY_MERCURE_URL:-http://app.local/.well-known/mercure}
       MERCURE_PUBLIC_URL: https://${SERVER_NAME:-localhost}/.well-known/mercure
       XDEBUG_MODE: "${XDEBUG_MODE:-off}"
-      #DATABASE_URL: mysql://${MARIADB_USER:-antiftw}:${MARIADB_PASSWORD:-!ChangeMe!}@app.database:3306/${MARIADB_DB:-app-test}?serverVersion=${MARIADB_VERSION:-mariadb-10.6.0}&charset=${POSTGRES_CHARSET:-utf8}
-      DATABASE_URL: mysql://antiftw:!ChangeMe!@app.database:3306/app?serverVersion=mariadb-10.6.0&charset=utf8    
+      DATABASE_URL: mysql://${MARIADB_USER:-antiftw}:${MARIADB_PASSWORD:-!ChangeMe!}@app:3306/${MARIADB_DB:-app}?serverVersion=${MARIADB_VERSION:-mariadb-10.6.0}&charset=${POSTGRES_CHARSET:-utf8}
     extra_hosts:
       # Ensure that host.docker.internal is correctly defined on Linux
       - host.docker.internal:host-gateway
