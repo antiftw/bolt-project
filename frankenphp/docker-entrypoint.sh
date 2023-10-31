@@ -30,10 +30,10 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 		touch initialize_database.lock
 		echo 0 > initialize.lock
 
-		if grep -q ^DATABASE_URL= .env; then
-			echo "To finish the installation please press Ctrl+C to stop Docker Compose and run: docker compose up --build --wait"
-			sleep infinity
-		fi
+#		if grep -q ^DATABASE_URL= .env; then
+#			echo "To finish the installation please press Ctrl+C to stop Docker Compose and run: docker compose up --build --wait"
+#			sleep infinity
+#		fi
 	fi
 
 	if [ ! -d 'vendor/' ]; then
@@ -84,8 +84,17 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 		fi
 	fi
 
-	setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX var
-	setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX var
+#	setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX var
+#	setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX var
+	if [ "$APP_ENV" == 'prod' ]; then
+		setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX config public/files public/theme public/thumbs var ;
+		setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX config public/files public/theme public/thumbs var;
+	else
+		# setfacl does not work with bind mounts, so we need another way to allow writing
+		# since its dev mode, chmod 777 is fine
+		chmod -R 777 config public/files public/theme public/thumbs var
+
+	fi
 fi
 
 exec docker-php-entrypoint "$@"

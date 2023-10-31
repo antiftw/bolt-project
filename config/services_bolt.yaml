@@ -20,3 +20,6 @@ services:
     Bolt\Redactor\:
         resource: '../vendor/bolt/redactor/src/*'
         exclude: '../vendor/bolt/redactor/src/{Entity,Exception}'
+    Bolt\UsersExtension\:
+        resource: '../vendor/bolt/users/src/*'
+        exclude: '../vendor/bolt/users/src/{Entity,Exception}'

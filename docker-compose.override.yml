@@ -5,7 +5,7 @@ services:
   # Caddy Docker Proxy - reverse proxy with automatic HTTPS
   proxy:
     image: lucaslorentz/caddy-docker-proxy:ci-alpine
-    container_name: frank.caddy.proxy
+    container_name: caddy.proxy
     ports:
       - 80:80
       - 443:443
@@ -16,11 +16,12 @@ services:
       - caddy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - frank_caddy_proxy_data:/data
-      - frank_caddy_proxy_config:/config
+      - caddy_proxy_data:/data
+      - caddy_proxy_config:/config
     restart: unless-stopped
 
   php:
+    container_name: app.local
     build:
       context: .
       target: frankenphp_dev
@@ -34,20 +35,24 @@ services:
     environment:
       MERCURE_EXTRA_DIRECTIVES: demo
       # See https://xdebug.org/docs/all_settings#mode
+      MERCURE_URL: ${CADDY_MERCURE_URL:-http://app.local/.well-known/mercure}
+      MERCURE_PUBLIC_URL: https://${SERVER_NAME:-localhost}/.well-known/mercure
       XDEBUG_MODE: "${XDEBUG_MODE:-off}"
     extra_hosts:
       # Ensure that host.docker.internal is correctly defined on Linux
       - host.docker.internal:host-gateway
     labels:
       caddy.reverse_proxy: "{{upstreams 80}}"
-      caddy: api.localhost, frank.local
+      caddy: api.localhost, app.local
       caddy.reverse_proxy.header_down_1: +Access-Control-Allow-Origin "https://localhost"
       #caddy.reverse_proxy.header_down_1: +Access-Control-Allow-Origin "*"
       caddy.reverse_proxy.header_down_2: +Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
       caddy.reverse_proxy.header_down_3: +Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
       caddy.reverse_proxy.header_down_4: +Access-Control-Allow-Credentials "true"
+    
 volumes: 
-    frank_caddy_proxy_data:
-    frank_caddy_proxy_config:
+    caddy_proxy_data:
+    caddy_proxy_config:
+
 ###> symfony/mercure-bundle ###
 ###< symfony/mercure-bundle ###

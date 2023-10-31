@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="successfully.created.user">
+                <source>successfully.created.user</source>
+                <target>Successfully created new user '%username%' with email: %email%</target>
+            </trans-unit>
+            <trans-unit id="encountered.errors.when.creating.user">
+                <source>encountered.errors.when.creating.user</source>
+                <target>Encountered %count% error(s) when trying to create a new user with email '%email%'</target>
+            </trans-unit>
+            <trans-unit id="user.not.found">
+                <source>user.not.found</source>
+                <target>User with %id% not found</target>
+            </trans-unit>
+            <trans-unit id="successfully.fetched.user">
+                <source>successfully.fetched.user</source>
+                <target>Successfully fetched user with identifier '%id%'</target>
+            </trans-unit>
+            <trans-unit id="error.fetching.user">
+                <source>error.fetching.user</source>
+                <target>Error fetching user with identifier: '%id%'</target>
+            </trans-unit>
+            <trans-unit id="all.roles.are.allowed">
+                <source>all.roles.are.allowed</source>
+                <target>All (%count%) roles are allowed</target>
+            </trans-unit>
+            <trans-unit id="some.roles.are.not.allowed">
+                <source>some.roles.are.not.allowed</source>
+                <target>Some (%count%) roles are not allowed</target>
+            </trans-unit>
+            <trans-unit id="successfully.hashed.password">
+                <source>successfully.hashed.password</source>
+                <target>Successfully hashed password</target>
+            </trans-unit>
+            <trans-unit id="error.hashing.password">
+                <source>error.hashing.password</source>
+                <target>Error hashing password: %error_message%</target>
+            </trans-unit>
+            <trans-unit id="validation.succeeded">
+                <source>validation.succeeded</source>
+                <target>Validation of '%class%' succeeded</target>
+            </trans-unit>
+            <trans-unit id="validation.failed">
+                <source>validation.failed</source>
+                <target>Validation of '%class%' failed</target>
+            </trans-unit> </body>
+    </file>
+</xliff>

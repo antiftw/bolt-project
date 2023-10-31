@@ -1,0 +1,4 @@
+parameters:
+    scheme: 'http://'
+    base_url: 'tddwp.localhost'
+    full_url: '%scheme%%base_url%'

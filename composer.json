@@ -1,8 +1,6 @@
 {
-    "name": "bolt/project",
     "type": "project",
-    "description": "Bolt 5 standard project skeleton",
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
         "php": "^8.0",
         "bobdenotter/configuration-notices": "^1.4",
@@ -16,7 +14,16 @@
         "nelmio/security-bundle": "^2.12",
         "symfony/flex": "^2.2",
         "lexik/jwt-authentication-bundle": "^2.19",
-        "gesdinet/jwt-refresh-token-bundle": "^1.1"
+        "gesdinet/jwt-refresh-token-bundle": "^1.1",
+        "symfony/security-bundle": "^5.1",
+        "doctrine/annotations": "^1.14",
+        "doctrine/doctrine-bundle": "^2.7",
+        "doctrine/doctrine-migrations-bundle": "^3.2",
+        "doctrine/orm": "^2.16",
+        "bolt/users": "^0.2.2",
+        "symfony-bundles/json-request-bundle": "^4.1",
+        "symfony/serializer": "^5.1",
+        "symfony/translation": "^5.1"
     },
     "minimum-stability": "beta",
     "prefer-stable": true,
@@ -24,12 +31,24 @@
         "paragonie/random_compat": "*"
     },
     "require-dev": {
+        "codeception/codeception": "^5.0",
+        "codeception/module-asserts": "^3.0",
+        "codeception/module-doctrine2": "^3.0",
+        "codeception/module-phpbrowser": "^3.0",
+        "codeception/module-symfony": "^3.1",
+        "dama/doctrine-test-bundle": "^6.7",
+        "fakerphp/faker": "^1.23",
         "phpstan/phpstan": "^0.12.48",
         "phpstan/phpstan-doctrine": "^0.12.20",
         "phpstan/phpstan-symfony": "^0.12.8",
-        "symplify/easy-coding-standard": "^9.4"
+        "symfony/maker-bundle": "^1.50",
+        "symplify/easy-coding-standard": "^9.4",
+        "zenstruck/foundry": "^1.36"
     },
     "config": {
+        "platform":{
+            "php":"8.0"
+        },
         "optimize-autoloader": true,
         "preferred-install": {
             "*": "dist"
@@ -45,7 +64,8 @@
         "public-dir": "public",
         "symfony": {
             "allow-contrib": true,
-            "require": "^5.1"
+            "require": "^5.1",
+            "docker": true
         }
     },
     "autoload": {
@@ -81,14 +101,5 @@
         "lint": "@php vendor/bin/ecs check --no-progress-bar --no-interaction",
         "lint:fix": "@php vendor/bin/ecs check --no-progress-bar --no-interaction --fix",
         "phpstan": "@php vendor/bin/phpstan --memory-limit=1G analyse -c phpstan.neon src"
-    },
-    "config": {
-        "allow-plugins": {
-            "drupol/composer-packages": true,
-            "symfony/flex": true
-        },
-        "platform":{
-            "php":"8.0"
-        }
     }
 }

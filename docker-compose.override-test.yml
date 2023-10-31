@@ -1,0 +1,61 @@
+version: "3.4"
+
+# Test environment override
+services:
+
+  php:
+    container_name: app.local
+    build:
+      context: .
+      target: frankenphp_dev
+    volumes:
+      - ./:/app
+      - ./frankenphp/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frankenphp/conf.d/app.dev.ini:/usr/local/etc/php/conf.d/app.dev.ini:ro
+      # If you develop on Mac or Windows you can remove the vendor/ directory
+      #  from the bind-mount for better performance by enabling the next line:
+      #- /app/vendor
+    environment:
+      MERCURE_EXTRA_DIRECTIVES: demo
+      # See https://xdebug.org/docs/all_settings#mode
+      SERVER_NAME: :80
+      MERCURE_URL: ${CADDY_MERCURE_URL:-http://app.local/.well-known/mercure}
+      MERCURE_PUBLIC_URL: https://${SERVER_NAME:-localhost}/.well-known/mercure
+      XDEBUG_MODE: "${XDEBUG_MODE:-off}"
+      #DATABASE_URL: mysql://${MARIADB_USER:-antiftw}:${MARIADB_PASSWORD:-!ChangeMe!}@app.database:3306/${MARIADB_DB:-app-test}?serverVersion=${MARIADB_VERSION:-mariadb-10.6.0}&charset=${POSTGRES_CHARSET:-utf8}
+      DATABASE_URL: mysql://antiftw:!ChangeMe!@app.database:3306/app?serverVersion=mariadb-10.6.0&charset=utf8    
+    extra_hosts:
+      # Ensure that host.docker.internal is correctly defined on Linux
+      - host.docker.internal:host-gateway
+    networks:
+      - backend
+  
+  database:
+    container_name: app.database
+    image: mariadb:${MARIADB_VERSION:-10.6}
+    networks:
+      - backend
+    ports:
+      - target: 3306
+        published: ${MARIADB_PORT:-3306}
+        protocol: tcp
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-!ChangeMe!}
+      MARIADB_DATABASE: ${MARIADB_DB:-app}
+      MARIADB_USER: ${MARIADB_USER:-antiftw}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:-!ChangeMe!}
+      MARIADB_CHARACTER_SET_SERVER: ${MARIADB_CHARACTER_SET_SERVER:-utf8mb4}
+      MARIADB_COLLATION_SERVER: ${MARIADB_COLLATION_SERVER:-utf8mb4_unicode_ci}
+      MARIADB_INIT_CONNECT: "SET NAMES ${MARIADB_CHARACTER_SET_SERVER:-utf8mb4} COLLATE ${MARIADB_COLLATION_SERVER:-utf8mb4_unicode_ci}"
+    #command: --init-file /data/application/init.sql
+    volumes:
+      #- ./frankenphp/sql:/docker-entrypoint-initdb.d
+      - db_data_test:/var/lib/mysql
+     #- ./frankenphp/sql/init.sql:/data/application/init.sql
+volumes:
+  db_data_test:
+networks:
+  backend:
+###> symfony/mercure-bundle ###
+###< symfony/mercure-bundle ###

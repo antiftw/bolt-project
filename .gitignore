@@ -12,6 +12,8 @@ config/extensions/*_local.yaml
 /public/thumbs/*
 !/public/thumbs/.gitkeep
 !/public/thumbs/index.html
+/public/theme/
+!/public/theme/.gitkeep
 ###< bolt/core ###
 
 ### NPM and frontend assets building cruft
@@ -66,3 +68,8 @@ appveyor.yml
 ###> lexik/jwt-authentication-bundle ###
 /config/jwt/*.pem
 ###< lexik/jwt-authentication-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+.phpunit.result.cache
+###< phpunit/phpunit ###

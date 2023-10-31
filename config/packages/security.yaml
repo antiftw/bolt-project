@@ -34,9 +34,10 @@ security:
                 failure_handler: lexik_jwt_authentication.handler.authentication_failure
             refresh_jwt:
                 check_path: api_token_refresh
-            jwt: ~
             logout:
                 path: api_token_invalidate
+            jwt: ~
+
         
         main:
             pattern: ^/
