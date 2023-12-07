@@ -13,6 +13,6 @@ default:
 groups:
   ROLE_MEMBER:
     redirect_on_register: homepage
-    # contenttype: members
-    # allow_profile_edit: true #if you enable this, make sure to specify the edit template
+    contenttype: members
+    allow_profile_edit: true #if you enable this, make sure to specify the edit template
     # profile_edit_template: 'edit_profile.twig'

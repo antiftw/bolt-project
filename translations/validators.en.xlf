@@ -1,66 +1,89 @@
-<?xml version="1.0"?>
-<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-    <file source-language="en" datatype="plaintext" original="file.ext">
-        <body>
-            <trans-unit id="username.already.exists">
-                <source>username.already.exists</source>
-                <target>That username already exists.</target>
-            </trans-unit>
-            <trans-unit id="email.already.exists">
-                <source>email.already.exists</source>
-                <target>That email-address already exists.</target>
-            </trans-unit>
-
-            <trans-unit id="email.cannot.be.blank">
-                <source>email.cannot.be.blank</source>
-                <target>Your email address cannot be blank.</target>
-            </trans-unit>
-            <trans-unit id="role.cannot.be.blank">
-                <source>role.cannot.be.blank</source>
-                <target>Role cannot be blank.</target>
-            </trans-unit>
-
-            <trans-unit id="email.is.invalid">
-                <source>email.is.invalid</source>
-                <target>The email-address '{{ value }}' is invalid.</target>
-            </trans-unit>
-            <trans-unit id="role.is.invalid">
-                <source>role.is.invalid</source>
-                <target>The role "{{ value }}" is not valid. Please make sure it starts with "ROLE_".</target>
-            </trans-unit>
-
-            <trans-unit id="password.cannot.blank">
-                <source>password.cannot.be.blank</source>
-                <target>Your password cannot be blank.</target>
-            </trans-unit>
-            <trans-unit id="firstname.too.long">
-                <source>firstname.too.long</source>
-                <target>First name is too long, it can only be 50 characters.</target>
-            </trans-unit>
-            <trans-unit id="firstname.too.short">
-                <source>firstname.too.short</source>
-                <target>First name is too short, it must be at least 2 characters.</target>
-            </trans-unit>
-            <trans-unit id="lastname.too.short">
-                <source>lastname.too.short</source>
-                <target>Lastname is too short, it must be at least 2 characters.</target>
-            </trans-unit>
-            <trans-unit id="lastname.too.long">
-                <source>lastname.too.long</source>
-                <target>Lastname is too long, it can only be 50 characters.</target>
-            </trans-unit>
-            <trans-unit id="username.too.short">
-                <source>username.too.short</source>
-                <target>Username is too short, it must be at least 3 characters.</target>
-            </trans-unit>
-            <trans-unit id="username.too.long">
-                <source>username.too.long</source>
-                <target>Username is too long, it can only be 50 characters.</target>
-            </trans-unit>
-            <trans-unit id="is.active.cannot.be.null">
-                <source>is.active.cannot.be.null</source>
-                <target>The isActive field cannot be null.</target>
-            </trans-unit>
-        </body>
-    </file>
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="en">
+  <file id="validators.en">
+    <unit id="8KanD1o" name="username.already.exists">
+      <segment>
+        <source>username.already.exists</source>
+        <target>That username already exists.</target>
+      </segment>
+    </unit>
+    <unit id="9ts15Le" name="email.already.exists">
+      <segment>
+        <source>email.already.exists</source>
+        <target>That email-address already exists.</target>
+      </segment>
+    </unit>
+    <unit id="yrznyMM" name="email.cannot.be.blank">
+      <segment>
+        <source>email.cannot.be.blank</source>
+        <target>Your email address cannot be blank.</target>
+      </segment>
+    </unit>
+    <unit id="Wu.9bzU" name="role.cannot.be.blank">
+      <segment>
+        <source>role.cannot.be.blank</source>
+        <target>Role cannot be blank.</target>
+      </segment>
+    </unit>
+    <unit id="ejkIaoK" name="email.is.invalid">
+      <segment>
+        <source>email.is.invalid</source>
+        <target>The email-address '{{ value }}' is invalid.</target>
+      </segment>
+    </unit>
+    <unit id="gNNzD8B" name="role.is.invalid">
+      <segment>
+        <source>role.is.invalid</source>
+        <target>The role "{{ value }}" is not valid. Please make sure it starts with "ROLE_".</target>
+      </segment>
+    </unit>
+    <unit id="1.LoGb_" name="password.cannot.be.blank">
+      <segment>
+        <source>password.cannot.be.blank</source>
+        <target>Your password cannot be blank.</target>
+      </segment>
+    </unit>
+    <unit id="oPHwKgs" name="firstname.too.long">
+      <segment>
+        <source>firstname.too.long</source>
+        <target>First name is too long, it can only be 50 characters.</target>
+      </segment>
+    </unit>
+    <unit id="U7KmLuc" name="firstname.too.short">
+      <segment>
+        <source>firstname.too.short</source>
+        <target>First name is too short, it must be at least 2 characters.</target>
+      </segment>
+    </unit>
+    <unit id="085_yOz" name="lastname.too.short">
+      <segment>
+        <source>lastname.too.short</source>
+        <target>Lastname is too short, it must be at least 2 characters.</target>
+      </segment>
+    </unit>
+    <unit id="9xNtdB_" name="lastname.too.long">
+      <segment>
+        <source>lastname.too.long</source>
+        <target>Lastname is too long, it can only be 50 characters.</target>
+      </segment>
+    </unit>
+    <unit id="gvGz9Go" name="username.too.short">
+      <segment>
+        <source>username.too.short</source>
+        <target>Username is too short, it must be at least 3 characters.</target>
+      </segment>
+    </unit>
+    <unit id="8jEq8Xr" name="username.too.long">
+      <segment>
+        <source>username.too.long</source>
+        <target>Username is too long, it can only be 50 characters.</target>
+      </segment>
+    </unit>
+    <unit id="U93_Hk6" name="is.active.cannot.be.null">
+      <segment>
+        <source>is.active.cannot.be.null</source>
+        <target>The isActive field cannot be null.</target>
+      </segment>
+    </unit>
+  </file>
 </xliff>

@@ -7,6 +7,7 @@ security:
         # ROLE_USER is assigned to Bolt Entity Users if no roles have been set
         ROLE_USER: []
         ROLE_WEBSERVICE: []
+        ROLE_MEMBER: []
 
     enable_authenticator_manager: true
 
@@ -18,6 +19,8 @@ security:
             entity:
                 class: Bolt\Entity\User
                 property: username
+        json_users:
+            id: App\Security\UserProvider
 
     firewalls:
         dev:
@@ -32,17 +35,24 @@ security:
                 check_path: /api/login # or, if you have defined a route for your login path, the route name you used
                 success_handler: lexik_jwt_authentication.handler.authentication_success
                 failure_handler: lexik_jwt_authentication.handler.authentication_failure
+                provider: json_users
+            
             refresh_jwt:
                 check_path: api_token_refresh
+                provider: json_users
             logout:
                 path: api_token_invalidate
-            jwt: ~
-
+            jwt:
+                provider: json_users
+        
         
         main:
+            provider: database_users
             pattern: ^/
             user_checker: Bolt\Security\UserChecker
-            switch_user: { role: CAN_SWITCH_USER }
+            switch_user:
+                role: CAN_SWITCH_USER
+                provider: database_users
             entry_point: Bolt\Security\AuthenticationEntryPointRedirector
 
             custom_authenticators:
@@ -71,3 +81,7 @@ security:
         - { path: '^/(%app_locales%)%bolt.backend_url%/_trans', roles: ADMIN_TRANSLATE_ACCESS } # handled by voter
         - { path: '^%bolt.backend_url%', roles: IS_AUTHENTICATED_REMEMBERED }
         - { path: '^/(%app_locales%)%bolt.backend_url%', roles: IS_AUTHENTICATED_REMEMBERED }
+        - { path: '^/api/register', roles: PUBLIC_ACCESS }
+        - { path: '^/api/content', roles: PUBLIC_ACCESS }
+        - { path: '^/api/recover-password', roles: PUBLIC_ACCESS }
+        - { path: '^/api', roles: IS_AUTHENTICATED_FULLY }

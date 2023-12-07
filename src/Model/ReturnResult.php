@@ -5,11 +5,14 @@ namespace App\Model;
 class ReturnResult
 {
     private string $message;
-    private bool   $success;
-    private mixed  $content;
+    private bool $success;
+    private mixed $content;
 
-    public function __construct(string $message, bool $success = true, mixed $content = null)
-    {
+    public function __construct(
+        string $message = '',
+        bool $success = true,
+        mixed $content = null
+    ) {
         $this->message = $message;
         $this->success = $success;
         $this->content = $content;
@@ -23,6 +26,7 @@ class ReturnResult
     public function setMessage(string $message): self
     {
         $this->message = $message;
+
         return $this;
     }
 
@@ -34,6 +38,7 @@ class ReturnResult
     public function setSuccess(bool $success): self
     {
         $this->success = $success;
+
         return $this;
     }
 
@@ -45,6 +50,7 @@ class ReturnResult
     public function setContent(mixed $content): self
     {
         $this->content = $content;
+
         return $this;
     }
 }

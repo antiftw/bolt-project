@@ -7,5 +7,11 @@
         <target>Expired JWT Token</target>
       </segment>
     </unit>
+    <unit id="oHzvmyG" name="Invalid JWT Token">
+      <segment>
+        <source>Invalid JWT Token</source>
+        <target>Invalid JWT Token</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

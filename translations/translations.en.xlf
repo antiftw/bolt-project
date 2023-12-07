@@ -1,50 +1,83 @@
-<?xml version="1.0"?>
-<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-    <file source-language="en" datatype="plaintext" original="file.ext">
-        <body>
-            <trans-unit id="successfully.created.user">
-                <source>successfully.created.user</source>
-                <target>Successfully created new user '%username%' with email: %email%</target>
-            </trans-unit>
-            <trans-unit id="encountered.errors.when.creating.user">
-                <source>encountered.errors.when.creating.user</source>
-                <target>Encountered %count% error(s) when trying to create a new user with email '%email%'</target>
-            </trans-unit>
-            <trans-unit id="user.not.found">
-                <source>user.not.found</source>
-                <target>User with %id% not found</target>
-            </trans-unit>
-            <trans-unit id="successfully.fetched.user">
-                <source>successfully.fetched.user</source>
-                <target>Successfully fetched user with identifier '%id%'</target>
-            </trans-unit>
-            <trans-unit id="error.fetching.user">
-                <source>error.fetching.user</source>
-                <target>Error fetching user with identifier: '%id%'</target>
-            </trans-unit>
-            <trans-unit id="all.roles.are.allowed">
-                <source>all.roles.are.allowed</source>
-                <target>All (%count%) roles are allowed</target>
-            </trans-unit>
-            <trans-unit id="some.roles.are.not.allowed">
-                <source>some.roles.are.not.allowed</source>
-                <target>Some (%count%) roles are not allowed</target>
-            </trans-unit>
-            <trans-unit id="successfully.hashed.password">
-                <source>successfully.hashed.password</source>
-                <target>Successfully hashed password</target>
-            </trans-unit>
-            <trans-unit id="error.hashing.password">
-                <source>error.hashing.password</source>
-                <target>Error hashing password: %error_message%</target>
-            </trans-unit>
-            <trans-unit id="validation.succeeded">
-                <source>validation.succeeded</source>
-                <target>Validation of '%class%' succeeded</target>
-            </trans-unit>
-            <trans-unit id="validation.failed">
-                <source>validation.failed</source>
-                <target>Validation of '%class%' failed</target>
-            </trans-unit> </body>
-    </file>
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="en">
+  <file id="translations.en">
+    <unit id="x1F2P.4" name="successfully.created.user">
+      <segment>
+        <source>successfully.created.user</source>
+        <target>Successfully created new user '%username%' with email: %email%</target>
+      </segment>
+    </unit>
+    <unit id="6vWA0iS" name="encountered.errors.when.creating.user">
+      <segment>
+        <source>encountered.errors.when.creating.user</source>
+        <target>Encountered %count% error(s) when trying to create a new user with email '%email%'</target>
+      </segment>
+    </unit>
+    <unit id="G4mRC2N" name="user.not.found">
+      <segment>
+        <source>user.not.found</source>
+        <target>User with %id% not found</target>
+      </segment>
+    </unit>
+    <unit id="7M_tMax" name="successfully.fetched.user">
+      <segment>
+        <source>successfully.fetched.user</source>
+        <target>Successfully fetched user with identifier '%id%'</target>
+      </segment>
+    </unit>
+    <unit id="SEoxCtN" name="error.fetching.user">
+      <segment>
+        <source>error.fetching.user</source>
+        <target>Error fetching user with identifier: '%id%'</target>
+      </segment>
+    </unit>
+    <unit id="tTxvy8y" name="all.roles.are.allowed">
+      <segment>
+        <source>all.roles.are.allowed</source>
+        <target>All (%count%) roles are allowed</target>
+      </segment>
+    </unit>
+    <unit id="CrnlDBO" name="some.roles.are.not.allowed">
+      <segment>
+        <source>some.roles.are.not.allowed</source>
+        <target>Some (%count%) roles are not allowed</target>
+      </segment>
+    </unit>
+    <unit id="6fRza.5" name="successfully.hashed.password">
+      <segment>
+        <source>successfully.hashed.password</source>
+        <target>Successfully hashed password</target>
+      </segment>
+    </unit>
+    <unit id="0_8TkYr" name="error.hashing.password">
+      <segment>
+        <source>error.hashing.password</source>
+        <target>Error hashing password: %error_message%</target>
+      </segment>
+    </unit>
+    <unit id="vVNXKBU" name="password.reset.succeeded">
+      <segment>
+        <source>password.reset.succeeded</source>
+        <target>Password reset succeeded</target>
+      </segment>
+    </unit>
+    <unit id="tdn3R2o" name="if.user.exists.password.reset.mail.has.been.sent">
+      <segment>
+        <source>if.user.exists.password.reset.mail.has.been.sent</source>
+        <target>If the user exists an email has been sent to the email-address of the provided user</target>
+      </segment>
+    </unit>
+    <unit id="tIrQNtf" name="validation.succeeded">
+      <segment>
+        <source>validation.succeeded</source>
+        <target>Validation of '%class%' succeeded</target>
+      </segment>
+    </unit>
+    <unit id="dC1Jn98" name="validation.failed">
+      <segment>
+        <source>validation.failed</source>
+        <target>Validation of '%class%' failed</target>
+      </segment>
+    </unit>
+  </file>
 </xliff>

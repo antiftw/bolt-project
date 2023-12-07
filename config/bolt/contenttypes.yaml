@@ -315,14 +315,11 @@ recipes:
 members:
     name: Members
     singular_name: Member
-    title_format: "Profile page for {displayName}"
+    title_format: "Profile for {author}"
     fields:
-        dob:
+        dateOfBirth:
             type: date
-        displayName:
-            type: string
-        username:
-            type: string
+        
     viewless: true
 
 

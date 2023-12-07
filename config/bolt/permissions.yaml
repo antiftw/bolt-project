@@ -118,8 +118,13 @@ contenttype-default:
     view: [ ROLE_EDITOR ]
 
 
-contenttypes:
+#contenttypes:
 
+    recipes:
+        edit: [ ROLE_EDITOR, CONTENT_OWNER ]
+        create: [ ROLE_MEMBER ]
+        change-ownership: [ ROLE_EDITOR ]
+        view: [ PUBLIC_ACCESS ]
 # This is an example of how to define Contenttype specific permissions
 #
 # contenttypes:
