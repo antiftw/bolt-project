@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="en">
+  <file id="messages.en">
+    <unit id="SXECSqW" name="your email">
+      <segment>
+        <source>your email</source>
+        <target>Your email</target>
+      </segment>
+    </unit>
+    <unit id="vVNXKBU" name="password.reset.succeeded">
+      <segment>
+        <source>password.reset.succeeded</source>
+        <target>Password reset succeeded</target>
+      </segment>
+    </unit>
+    <unit id="tdn3R2o" name="if.user.exists.password.reset.mail.has.been.sent">
+      <segment>
+        <source>if.user.exists.password.reset.mail.has.been.sent</source>
+        <target>If the user exists, a password reset mail has been sent to the corresponding address.</target>
+      </segment>
+    </unit>
+    <unit id="SeltfN9" name="Amount">
+      <segment>
+        <source>Amount</source>
+        <target>Amount</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,9 +1,5 @@
 services:
-
     Symfony\Component\PasswordHasher\Hasher\UserPasswordHasher:
         public: true
         arguments:
-          [ '@security.password_hasher_factory' ]
-
-imports:
-    - { resource: parameters_test.yaml }
+            - '@security.password_hasher_factory'

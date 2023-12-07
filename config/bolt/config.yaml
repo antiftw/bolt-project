@@ -3,7 +3,7 @@
 
 # The name of the website
 sitename: Bolt Project Website
-payoff: The amazing payoff goes here
+payoff: Serious about having fun
 
 secret: '%env(APP_SECRET)%'
 
@@ -232,10 +232,10 @@ user_avatar:
 # Settings for the reset password logic
 reset_password_settings:
     show_already_requested_password_notice: true
-    mail_from: "do-not-reply@example.org"
-    mail_name: "Bolt CMS"
+    mail_from: "info@antiftw.nl"
+    mail_name: "AntiFTW.nl"
     mail_subject: "Your password reset request"
-    mail_template: "reset_password/email.html.twig"
+    mail_template: "@app/mails/reset-password.html.twig"
 
 # Adds sorting and filtering of users in backend
 user_show_sort&filter: false
