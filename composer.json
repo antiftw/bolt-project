@@ -20,6 +20,7 @@
         "guzzlehttp/guzzle": "^7.8",
         "lexik/jwt-authentication-bundle": "^2.19",
         "nelmio/security-bundle": "^2.12",
+        "runtime/frankenphp-symfony": "^0.1.1",
         "symfony-bundles/json-request-bundle": "^4.1",
         "symfony/flex": "^2.2",
         "symfony/security-bundle": "^5.1",
@@ -60,7 +61,8 @@
             "composer/package-versions-deprecated": true,
             "drupol/composer-packages": true,
             "symfony/flex": true,
-            "pestphp/pest-plugin": true
+            "pestphp/pest-plugin": true,
+            "symfony/runtime": true
         }
     },
     "extra": {

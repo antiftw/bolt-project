@@ -10,5 +10,12 @@ services:
       APP_SECRET: ${APP_SECRET}
       MERCURE_PUBLISHER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
       MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
+      FRANKENPHP_CONFIG:
     labels:
+      caddy.reverse_proxy: "{{upstreams 80}}"
       caddy: api.antiftw.nl
+      caddy.reverse_proxy.header_down_1: +Access-Control-Allow-Origin "https://antiftw.nl"
+      #caddy.reverse_proxy.header_down_1: +Access-Control-Allow-Origin "*"
+      caddy.reverse_proxy.header_down_2: +Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+      caddy.reverse_proxy.header_down_3: +Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+      caddy.reverse_proxy.header_down_4: +Access-Control-Allow-Credentials "true"
