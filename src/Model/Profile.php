@@ -2,27 +2,32 @@
 
 namespace App\Model;
 
+use Bolt\Entity\User;
+
 class Profile
 {
-    private int $userId;
+    private User $user;
     private \DateTime $dateOfBirth;
+    private string $slug;
 
     public function __construct(
-        int $userId = 0,
-        \DateTime $dateOfBirth = new \DateTime('1900-01-01')
+        User $user = new User(),
+        \DateTime $dateOfBirth = new \DateTime('1900-01-01'),
+        string $slug = 'member-0',
     ) {
-        $this->userId = $userId;
+        $this->user = $user;
         $this->dateOfBirth = $dateOfBirth;
+        $this->slug = $slug;
     }
 
-    public function getUserId(): int
+    public function getUser(): User
     {
-        return $this->userId;
+        return $this->user;
     }
 
-    public function setUserId(int $userId): self
+    public function setUser(User $user): Profile
     {
-        $this->userId = $userId;
+        $this->user = $user;
 
         return $this;
     }
@@ -37,5 +42,26 @@ class Profile
         $this->dateOfBirth = $dateOfBirth;
 
         return $this;
+    }
+
+    public function getSlug(): string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): Profile
+    {
+        $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function serialize(): array
+    {
+        return [
+            'userId' => $this->user->getId(),
+            'dateOfBirth' => $this->dateOfBirth->format('Y-m-d'),
+            'slug' => $this->slug,
+        ];
     }
 }

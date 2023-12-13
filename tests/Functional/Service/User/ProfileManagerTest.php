@@ -1,10 +1,9 @@
 <?php
 
+use App\Model\Profile;
 use App\Model\ProfileCard;
 use App\Service\User\ProfileManager;
 use App\Tests\Factory\UserFactory;
-use Bolt\Entity\Content;
-use Bolt\Entity\User;
 use Symfony\Component\Translation\TranslatableMessage;
 
 it('should create Profile', function () {
@@ -15,15 +14,12 @@ it('should create Profile', function () {
     $pm = $this->getContainer()->get(ProfileManager::class);
 
     // Act
-    $actual = $pm->createProfile($user, $dateOfBirth);
-    /** @var Content $actualProfile */
-    $actualProfile = $actual->getContent();
+    $actualProfile = $pm->createProfile($user, $dateOfBirth);
 
     // Assert
-    expect($actual->isSuccess())->toBeTrue()
-        ->and($actualProfile->getContentType())->toBe('members')
-        ->and($actualProfile->getAuthor())->toBe($user)
-        ->and($actualProfile->getFieldValue('dateOfBirth'))->toBe($dateOfBirth->format('Y-m-d'));
+    expect($actualProfile->getUser())->toBe($user)
+        ->and($actualProfile->getDateOfBirth()->format('Y-m-d'))->toBe($dateOfBirth->format('Y-m-d'))
+        ->and($actualProfile->getSlug())->toBeString();
 });
 
 it('should get Profile by user id', function () {
@@ -37,14 +33,13 @@ it('should get Profile by user id', function () {
     // Act
     $actual = $pm->getProfileByUserId($user->getId());
 
-    /** @var Content $actualProfile */
+    /** @var Profile $actualProfile */
     $actualProfile = $actual->getContent();
 
     // Assert
     expect($actual->isSuccess())->toBeTrue()
-        ->and($actualProfile->getContentType())->toBe('members')
-        ->and($actualProfile->getAuthor())->toBe($user)
-        ->and($actualProfile->getFieldValue('dateOfBirth'))->toBe($dateOfBirth->format('Y-m-d'));
+        ->and($actualProfile->getUser())->toBe($user)
+        ->and($actualProfile->getDateOfBirth()->format('Y-m-d'))->toBe($dateOfBirth->format('Y-m-d'));
 });
 
 it('should fail to get Profile by user id given non exists', function () {
@@ -84,16 +79,14 @@ it('should update profile', function () {
     $pm->updateProfile($user, $profileCard);
 
     $actual = $pm->getProfileByUserId($user->getId());
-    /** @var Content $actualProfile */
+    /** @var Profile $actualProfile */
     $actualProfile = $actual->getContent();
-    /** @var User $actualUser */
-    $actualUser = $actualProfile->getAuthor();
+    $actualUser = $actualProfile->getUser();
 
     // Assert
     expect($actual->isSuccess())->toBeTrue()
-        ->and($actualProfile->getContentType())->toBe('members')
-        ->and($actualProfile->getAuthor())->toBe($user)
-        ->and($actualProfile->getFieldValue('dateOfBirth'))->toBe($profileCard->getDateOfBirth()->format('Y-m-d H:i:s'))
+        ->and($actualUser)->toBe($user)
+        ->and($actualProfile->getDateOfBirth()->format('Y-m-d'))->toBe($profileCard->getDateOfBirth()->format('Y-m-d'))
         ->and($actualUser->getDisplayName())->toBe($profileCard->getDisplayName())
         ->and($actualUser->getAbout())->toBe($profileCard->getAbout());
 });

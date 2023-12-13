@@ -2,6 +2,7 @@
 
 namespace App\Service\User;
 
+use App\Model\Profile;
 use App\Model\ProfileCard;
 use App\Model\ReturnResult;
 use Bolt\Entity\Content;
@@ -18,17 +19,17 @@ class ProfileManager
     ) {
     }
 
-    public function createProfile(User $user, \DateTime $dateOfBirth): ReturnResult
+    public function createProfile(User $user, \DateTime $dateOfBirth): Profile
     {
         $content = $this->factory->create('members');
         $content->setAuthor($user);
         $content->setFieldValue('dateOfBirth', $dateOfBirth->format('Y-m-d'));
         $this->factory->save($content);
 
-        return new ReturnResult(
-            new TranslatableMessage('successfully.created.profile'),
-            true,
-            $content
+        return new Profile(
+            $user,
+            new \DateTime($content->getFieldValue('dateOfBirth')),
+            $content->getFieldValue('slug')
         );
     }
 
@@ -36,22 +37,28 @@ class ProfileManager
     {
         $repository = $this->entityManager->getRepository(Content::class);
 
-        $profile = $repository->findOneBy([
+        $result = $repository->findOneBy([
             'contentType' => 'members',
             'author' => $id,
         ]);
 
-        if ($profile) {
+        if (!$result) {
             return new ReturnResult(
-                new TranslatableMessage('successfully.fetched.profile', ['%id%' => $id]),
-                true,
-                $profile
+                new TranslatableMessage('error.fetching.profile', ['%id%' => $id]),
+                false
             );
         }
 
+        $profile = new Profile(
+            $result->getAuthor(),
+            new \DateTime($result->getFieldValue('dateOfBirth')),
+            $result->getFieldValue('slug')
+        );
+
         return new ReturnResult(
-            new TranslatableMessage('error.fetching.profile', ['%id%' => $id]),
-            false
+            new TranslatableMessage('successfully.fetched.profile', ['%id%' => $id]),
+            true,
+            $profile
         );
     }
 

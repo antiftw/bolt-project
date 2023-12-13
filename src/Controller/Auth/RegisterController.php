@@ -40,6 +40,8 @@ class RegisterController extends AbstractController
                 $content,
                 new \DateTime()
             );
+            // Serialize so we can return it in the JsonResponse
+            $content = $content->serialize();
         } else {
             $content = ['message' => $this->getErrorMessages($result->getContent())];
         }

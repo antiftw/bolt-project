@@ -29,10 +29,10 @@ class ProfileController extends AbstractController
 
         if ($result->isSuccess()) {
             /** @var Content $content */
-            $content = $result->getContent();
+            $profile = $result->getContent();
 
             return new JsonResponse(
-                $content->getFieldValues(),
+                $profile->serialize(),
                 Response::HTTP_OK
             );
         }
