@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Model\Profile;
 use App\Model\ProfileCard;
 use App\Service\User\ProfileManager;
 use Bolt\Entity\Content;
@@ -28,7 +29,7 @@ class ProfileController extends AbstractController
         $result = $this->profileManager->getProfileByUserId($user->getId());
 
         if ($result->isSuccess()) {
-            /** @var Content $content */
+            /** @var Profile $content */
             $profile = $result->getContent();
 
             return new JsonResponse(

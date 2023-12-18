@@ -3,29 +3,17 @@ set -e
 
 if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 
-	if grep -q 1 initialize.lock; then
-
-		#composer require "php:>=$PHP_VERSION"
-		composer config --json extra.symfony.docker 'true'
-		touch initialize_themes.lock
-		touch initialize_database.lock
-		echo 0 > initialize.lock
-
-#		if grep -q ^DATABASE_URL= .env; then
-#			echo "To finish the installation please press Ctrl+C to stop Docker Compose and run: docker compose up --build --wait"
-#			sleep infinity
-#		fi
-	fi
-
 	if [ ! -d 'vendor/' ]; then
+		composer config --json extra.symfony.docker 'true'
 		composer install --prefer-dist --no-progress --no-interaction
 	fi
 
-	if [ -f initialize_themes.lock  ] 2>&1; then
+	if ! ls -A public/theme/base-2021/index.html.twig > /dev/null 2>&1; then
 		bin/console doctrine:database:create --if-not-exists --no-interaction
 		composer run post-create-project-cmd
 		composer run post-install-cmd
-		rm initialize_themes.lock
+		bin/console lexik:jwt:generate-keypair  --no-interaction
+		touch initialize_database.lock
 	fi
 
 	if grep -q ^DATABASE_URL= .env; then
@@ -65,8 +53,6 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 		fi
 	fi
 
-#	setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX var
-#	setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX var
 	if [ "$APP_ENV" = 'prod' ]; then
 		setfacl -R -m u:www-data:rwX -m u:"$(whoami)":rwX config public/files public/theme public/thumbs var ;
 		setfacl -dR -m u:www-data:rwX -m u:"$(whoami)":rwX config public/files public/theme public/thumbs var;
