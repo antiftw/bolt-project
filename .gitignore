@@ -1,15 +1,21 @@
 # Comment out the following line, if you wish to store your SQLite database in Git
 /var/data/*
 
+###> app ###
+/public/files/avatars/*
+!/public/files/avatars/avatar.png
+/public/files/stock
+###< app ###
+
 ###> bolt/core ###
 config/bolt/*_local.yaml
 config/extensions/*_local.yaml
 /config/packages/local
 /config/routes/local
-/public/files/*
+#/public/files/*
 !/public/files/.gitkeep
 !/public/files/index.html
-!/public/files/avatars/avatar.png
+
 /public/thumbs/*
 !/public/thumbs/.gitkeep
 !/public/thumbs/index.html
