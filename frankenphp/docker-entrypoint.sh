@@ -12,7 +12,7 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 		bin/console doctrine:database:create --if-not-exists --no-interaction
 		composer run post-create-project-cmd
 		composer run post-install-cmd
-		bin/console lexik:jwt:generate-keypair  --no-interaction
+		bin/console lexik:jwt:generate-keypair  --no-interaction --overwrite
 		touch initialize_database.lock
 	fi
 
