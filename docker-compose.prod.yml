@@ -12,6 +12,7 @@ services:
       MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
       FRANKENPHP_CONFIG:
+      MAILER_DSN: smtp://mailserver:25
     labels:
       caddy.reverse_proxy: "{{upstreams 80}}"
       caddy: api.antiftw.nl

@@ -268,3 +268,77 @@ it('should expect error when trying to get non-existing user by username', funct
             new TranslatableMessage('error.fetching.user', ['%id%' => $username])
         );
 });
+
+it('should get a user by credentials', function () {
+    // Arrange
+    $user = UserFactory::createOne()->object();
+
+    // Act
+    /** @var ReturnResult $actualUsername */
+    $actualUsername = $this->um->getUserByCredentials($user->getUsername());
+    /** @var User $actualUsernameUser */
+    $actualUsernameUser = $actualUsername->getContent();
+
+    /** @var ReturnResult $actualEmail */
+    $actualEmail = $this->um->getUserByCredentials($user->getEmail());
+    /** @var User $actualEmailUser */
+    $actualEmailUser = $actualEmail->getContent();
+
+
+    // Assert
+    expect($actualEmailUser)->toEqual($user)
+        ->and($actualUsernameUser)->toEqual($user);
+
+});
+
+
+it('should expect error when trying to get non-existing user by credentials', function () {
+    // Arrange
+    $credentials = 'not_existing_user';
+
+    // Act
+    /** @var ReturnResult $actual */
+    $actual = $this->um->getUserByCredentials($credentials);
+
+    // Assert
+    expect($actual->isSuccess())->toBeFalse()
+        ->and($actual->getContent())->toBeNull()
+        ->and($actual->getMessage())->toEqual(
+            new TranslatableMessage('error.fetching.user', ['%id%' => $credentials])
+        );
+});
+
+
+it('should update password of given user', function () {
+    // Arrange
+    $user = UserFactory::createOne()->object();
+    $plainPassword = $this->faker->password(8, 4098);
+
+    // Act
+    /** @var ReturnResult $actual */
+    $actual = $this->um->updatePassword($user, $plainPassword);
+
+    // Assert
+    expect($actual->isSuccess())->toBeTrue()
+        ->and($this->hasher->isPasswordValid($user, $plainPassword))->toBeTrue()
+        ->and($actual->getMessage())->toEqual(
+            new TranslatableMessage('successfully.updated.password', ['%id%' => $user->getId()])
+        );
+});
+
+it('should expect error when trying to update password of given user with invalid password', function () {
+    // Arrange
+    $user = UserFactory::createOne()->object();
+    $invalidPassword = $this->faker->password(4098, 4098);
+
+    // Act
+    /** @var ReturnResult $actual */
+    $actual = $this->um->updatePassword($user, $invalidPassword);
+
+    // Assert
+    expect($actual->isSuccess())->toBeFalse()
+        ->and($this->hasher->isPasswordValid($user, $invalidPassword))->toBeFalse()
+        ->and($actual->getMessage())->toEqual(
+            new TranslatableMessage('error.hashing.password', ['%error_message%' => 'Invalid password.'])
+        );
+});

@@ -100,9 +100,7 @@ class ResetPasswordController extends AbstractController
             Response::HTTP_OK
         );
 
-        $user = $this->entityManager->getRepository(User::class)->findOneBy([
-            'username' => $username,
-        ]);
+        $user = $this->entityManager->getRepository(User::class)->findOneByCredentials($username);
 
         if (!$user) {
             // Do not reveal whether a user account was found or not

@@ -73,6 +73,35 @@ class UserManager
         return new ReturnResult($message, false, $result->getContent());
     }
 
+    public function updatePassword(User $user, string $plainPassword) : ReturnResult {
+        $passwordResult = $this->passwordManager->hashPassword($user, $plainPassword);
+        if (!$passwordResult->isSuccess()) {
+            return $passwordResult;
+        }
+
+        $hashedPassword = $passwordResult->getContent();
+        $user->setPlainPassword($plainPassword);
+        $user->setPassword($hashedPassword);
+
+        $result = $this->validator->validate($user, null, ['edit_user']);
+
+        $message = $result->isSuccess()
+            ? new TranslatableMessage('successfully.updated.password', ['%email%' => $user->getEmail()])
+            : new TranslatableMessage(
+                'encountered.errors.when.updating.password',
+                ['%email%' => $user->getEmail(), '%count%' => count($result->getContent())]
+            );
+
+        if ($result->isSuccess()) {
+            $this->entityManager->persist($user);
+            $this->entityManager->flush();
+
+            return new ReturnResult($message, true, $user);
+        }
+
+        return new ReturnResult($message, false, $result->getContent());
+    }
+
     /**
      * @return string[]
      */
@@ -179,6 +208,25 @@ class UserManager
 
         return new ReturnResult(
             new TranslatableMessage('error.fetching.user', ['%id%' => $username]),
+            false
+        );
+    }
+
+    public function getUserByCredentials(string $credentials): ReturnResult
+    {
+        $repo = $this->entityManager->getRepository(User::class);
+        $user = $repo->findOneByCredentials($credentials);
+
+        if ($user) {
+            return new ReturnResult(
+                new TranslatableMessage('successfully.fetched.user', ['%id%' => $credentials]),
+                true,
+                $user
+            );
+        }
+
+        return new ReturnResult(
+            new TranslatableMessage('error.fetching.user', ['%id%' => $credentials]),
             false
         );
     }

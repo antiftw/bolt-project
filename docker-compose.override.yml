@@ -38,6 +38,7 @@ services:
       MERCURE_URL: ${CADDY_MERCURE_URL:-http://app.local/.well-known/mercure}
       MERCURE_PUBLIC_URL: https://${SERVER_NAME:-localhost}/.well-known/mercure
       XDEBUG_MODE: "${XDEBUG_MODE:-off}"
+      MAILER_DSN: smtp://mailhog:1025
     extra_hosts:
       # Ensure that host.docker.internal is correctly defined on Linux
       - host.docker.internal:host-gateway
@@ -49,7 +50,17 @@ services:
       caddy.reverse_proxy.header_down_2: +Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
       caddy.reverse_proxy.header_down_3: +Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
       caddy.reverse_proxy.header_down_4: +Access-Control-Allow-Credentials "true"
-    
+  mailhog:
+    image: mailhog/mailhog
+    container_name: mailhog
+    ports:
+      - 1025:1025
+      - 8025:8025
+    networks:
+      - caddy
+    labels:
+      caddy.reverse_proxy: "{{upstreams 8025}}"
+      caddy: mail.localhost
 volumes: 
     caddy_proxy_data:
     caddy_proxy_config:

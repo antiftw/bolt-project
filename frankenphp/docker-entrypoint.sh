@@ -8,7 +8,7 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 		composer install --prefer-dist --no-progress --no-interaction
 	fi
 
-	if ! ls -A public/theme/base-2021/index.html.twig > /dev/null 2>&1; then
+	if ! ls public/theme/base-2021/index.twig > /dev/null 2>&1; then
 		bin/console doctrine:database:create --if-not-exists --no-interaction
 		composer run post-create-project-cmd
 		composer run post-install-cmd
@@ -39,7 +39,7 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 				if [ -f initialize_database.lock ]; then
 
 					if [ "$APP_ENV" != 'prod' ]; then
-						bin/console doctrine:schema:create --no-interaction
+						bin/console doctrine:schema:update --no-interaction
 						bin/console doctrine:fixtures:load --no-interaction # Load fixtures in database (step not compulsory)
 						bin/console bolt:add-user "antiftw" "localadmin" "admin@antiftw.nl" "AntiFTW" --admin --developer --no-interaction
 					fi
