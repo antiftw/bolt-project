@@ -12,11 +12,11 @@ services:
       MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
       FRANKENPHP_CONFIG:
-      MAILER_DSN: smtp://mailserver:25
+      MAILER_DSN: smtp://mail.antiftw.nl:25
     labels:
       caddy.reverse_proxy: "{{upstreams 80}}"
       caddy: api.antiftw.nl
-      caddy.reverse_proxy.header_down_1: +Access-Control-Allow-Origin "https://antiftw.nl"
+      caddy.reverse_proxy.header_down_1: +Access-Control-Allow-Origin "https://www.antiftw.nl"
       #caddy.reverse_proxy.header_down_1: +Access-Control-Allow-Origin "*"
       caddy.reverse_proxy.header_down_2: +Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
       caddy.reverse_proxy.header_down_3: +Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
