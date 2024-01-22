@@ -5,6 +5,7 @@
 /public/files/avatars/*
 !/public/files/avatars/avatar.png
 /public/files/stock
+/public/files/recipes/
 ###< app ###
 
 ###> bolt/core ###

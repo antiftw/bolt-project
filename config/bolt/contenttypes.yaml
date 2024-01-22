@@ -303,6 +303,12 @@ recipes:
         instructions:
             type: markdown
             label: Steps to prepare recipe
+        requirements:
+            type: markdown
+            label: Requirements to prepare recipe
+        notes:
+            type: markdown
+            label: Notes and tips
         image:
             type: image
             label: Image of the prepared dish
