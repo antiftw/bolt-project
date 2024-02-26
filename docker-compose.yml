@@ -50,9 +50,12 @@ services:
       networks:
           - backend
       ports:
-          - target: 3306
-            published: ${MARIADB_PORT:-3306}
-            protocol: tcp
+        # We don't want to expose the database to the outside world, so we only expose it to the host machine
+        # this is the same as using - 127.0.0.1:3306:3306/tcp but more explicit and readable
+        - target: 3306        # inside the container
+          published: 3306     # on the host machine
+          host_ip: 127.0.0.1  # only expose on the host machine
+          protocol: tcp
       restart: unless-stopped
       volumes:
           - db_data:/var/lib/mysql
@@ -79,8 +82,6 @@ networks:
     # an external docker container (automysqlbackup), which is in another directory and as such would be named something 
     # different. This would cause the automysqlbackup container to not be able to connect to the database container.
     name: backend
-    # We do not want the default bridge network, as it is not secure and we do not want to expose our database to the world
-    internal: true
   caddy:
     external: true
     
