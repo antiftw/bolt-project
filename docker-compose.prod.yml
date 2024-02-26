@@ -11,8 +11,11 @@ services:
       MERCURE_PUBLISHER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
       MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD
+      MARIADB_ROOT_HOST: ${MARIADB_ROOT_HOST:-localhost}
       FRANKENPHP_CONFIG:
       MAILER_DSN: smtp://mail.antiftw.nl:25
+      TRUSTED_HOSTS: ^(.+\.)?antiftw.nl|localhost|php$$
     labels:
       caddy.reverse_proxy: "{{upstreams 80}}"
       caddy: api.antiftw.nl

@@ -79,6 +79,8 @@ networks:
     # an external docker container (automysqlbackup), which is in another directory and as such would be named something 
     # different. This would cause the automysqlbackup container to not be able to connect to the database container.
     name: backend
+    # We do not want the default bridge network, as it is not secure and we do not want to expose our database to the world
+    internal: true
   caddy:
     external: true
     

@@ -39,6 +39,7 @@ services:
       MERCURE_PUBLIC_URL: https://${SERVER_NAME:-localhost}/.well-known/mercure
       XDEBUG_MODE: "${XDEBUG_MODE:-off}"
       MAILER_DSN: smtp://mailhog:1025
+      TRUSTED_HOSTS: ''
     extra_hosts:
       # Ensure that host.docker.internal is correctly defined on Linux
       - host.docker.internal:host-gateway

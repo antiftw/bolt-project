@@ -39,7 +39,7 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 				if [ -f initialize_database.lock ]; then
 
 					if [ "$APP_ENV" != 'prod' ]; then
-						bin/console doctrine:schema:update --no-interaction
+						bin/console doctrine:schema:update --no-interaction --force --complete
 						bin/console doctrine:fixtures:load --no-interaction # Load fixtures in database (step not compulsory)
 						bin/console bolt:add-user "antiftw" "localadmin" "admin@antiftw.nl" "AntiFTW" --admin --developer --no-interaction
 					fi
