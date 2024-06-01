@@ -232,7 +232,7 @@ class Field implements FieldInterface, TranslatableInterface
      */
     public function getDefaultValue()
     {
-        return $this->getDefinition()->get('default', null);
+        return $this->getDefinition()->get('default');
     }
 
     public function isNew(): bool

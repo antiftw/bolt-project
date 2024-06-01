@@ -24,8 +24,8 @@ use Webimpress\SafeWriter\FileWriter;
 
 class Config
 {
-    public const CACHE_KEY = 'config_cache';
-    public const OPTIONS_CACHE_KEY = 'options_preparse';
+    public const string CACHE_KEY = 'config_cache';
+    public const string OPTIONS_CACHE_KEY = 'options_preparse';
 
     /** @var Collection */
     protected $data;
@@ -33,43 +33,17 @@ class Config
     /** @var PathResolver */
     private $pathResolver;
 
-    /** @var Stopwatch */
-    private $stopwatch;
-
-    /** @var string */
-    private $publicFolder;
-
-    /** @var CacheInterface */
-    private $cache;
-
-    /** @var string */
-    private $projectDir;
-
-    /** @var string */
-    private $locales;
-
-    /** @var string */
-    private $defaultLocale;
-
-    /** @var ClearCacheController */
-    private $clearCacheController;
-
-    /** @var KernelInterface */
-    private $kernel;
-
-    public function __construct(string $locales, string $defaultLocale, Stopwatch $stopwatch, string $projectDir, CacheInterface $cache, string $publicFolder, ClearCacheController $clearCacheController, KernelInterface $kernel)
-    {
-        $this->locales = $locales;
-        $this->stopwatch = $stopwatch;
-        $this->cache = $cache;
-        $this->projectDir = $projectDir;
-        $this->publicFolder = $publicFolder;
-        $this->defaultLocale = $defaultLocale;
-        $this->clearCacheController = $clearCacheController;
-        $this->kernel = $kernel;
-
+    public function __construct(
+        private readonly string $locales,
+        private readonly string $defaultLocale,
+        private readonly Stopwatch $stopwatch,
+        private readonly string $projectDir,
+        private readonly CacheInterface $cache,
+        private readonly string $publicFolder,
+        private readonly ClearCacheController $clearCacheController,
+        private readonly KernelInterface $kernel
+    ) {
         $this->data = $this->getConfig();
-
         // @todo PathResolver shouldn't be part of Config. Refactor to separate class
         $this->pathResolver = new PathResolver($projectDir, $this->get('general/theme'), $this->publicFolder);
     }

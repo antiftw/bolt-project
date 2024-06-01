@@ -120,7 +120,7 @@ class SetcontentTokenParserTest extends TokenParserTestCase
         ]);
 
         $compiler = $this->getMockBuilder(Compiler::class)
-            ->setMethods(['raw', 'subcompile', 'write'])
+            ->addMethods(['raw', 'subcompile', 'write'])
             ->setConstructorArgs([$env])
             ->getMock();
 
