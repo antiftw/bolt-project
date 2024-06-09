@@ -16,11 +16,8 @@ use Bolt\Configuration\Parser\ThemeParser;
 use Bolt\Controller\Backend\ClearCacheController;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Stopwatch\Stopwatch;
-use Symfony\Component\Yaml\Yaml;
 use Symfony\Contracts\Cache\CacheInterface;
-use Symfony\Contracts\Cache\ItemInterface;
 use Tightenco\Collect\Support\Collection;
-use Webimpress\SafeWriter\FileWriter;
 
 class Config
 {
@@ -28,10 +25,10 @@ class Config
     public const string OPTIONS_CACHE_KEY = 'options_preparse';
 
     /** @var Collection */
-    protected $data;
+    protected Collection $data;
 
     /** @var PathResolver */
-    private $pathResolver;
+    private PathResolver $pathResolver;
 
     public function __construct(
         private readonly string $locales,
@@ -91,7 +88,7 @@ class Config
         $taxonomy = new TaxonomyParser($this->projectDir);
         $config['taxonomies'] = $taxonomy->parse();
 
-        $contentTypes = new ContentTypesParser($this->projectDir, $config->get('general'), $this->defaultLocale, $this->locales);
+        $contentTypes = new ContentTypesParser($config->get('general'), $this->defaultLocale,$this->projectDir, $this->locales);
         $config['contenttypes'] = $contentTypes->parse();
 
         $menu = new MenuParser($this->projectDir);
@@ -163,7 +160,7 @@ class Config
      *
      * @param string|array|bool|int|Collection $default
      */
-    public function get(string $path, $default = null)
+    public function get(string $path, mixed $default = null)
     {
         $value = Arr::get($this->data, $path, $default);
 
