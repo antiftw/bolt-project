@@ -58,18 +58,18 @@ Edit `config/routes/bolt.yaml` to add `../` to each of the `resource:`'s:
 control_panel:
     resource: '../../vendor/bolt/core/src/Controller/Backend/'
     prefix: '%bolt.backend_url%'
-    type: annotation
+    type: attribute
 
 # Async: Upload, Embed
 control_panel_async:
     resource: '../../vendor/bolt/core/src/Controller/Backend/Async'
     prefix: '%bolt.backend_url%/async'
-    type: annotation
+    type: attribute
 
 # ImageController, Currently only used for thumbnails
 controllers:
     resource: '../../vendor/bolt/core/src/Controller/ImageController.php'
-    type: annotation
+    type: attribute
 ```
 
 ### Cannot autowire service "Bolt\Controller\ErrorController"
@@ -295,12 +295,12 @@ Then, in `config/packages/doctrine.yaml`, remove these sections:
 
 ```yaml
             gedmo_translatable:
-                type: annotation
+                type: attribute
                 prefix: Gedmo\Translatable\Entity
                 dir: "%kernel.project_dir%/vendor/gedmo/doctrine-extensions/lib/Gedmo/Translatable/Entity/MappedSuperclass"
                 is_bundle: false
             gedmo_translator:
-                type: annotation
+                type: attribute
                 prefix: Gedmo\Translator\Entity
                 dir: "%kernel.project_dir%/vendor/gedmo/doctrine-extensions/lib/Gedmo/Translator/Entity"
                 is_bundle: false
