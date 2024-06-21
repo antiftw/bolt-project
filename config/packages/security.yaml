@@ -9,8 +9,6 @@ security:
         ROLE_WEBSERVICE: []
         ROLE_MEMBER: []
 
-    enable_authenticator_manager: true
-
     password_hashers:
         Bolt\Entity\User: auto
 

@@ -5,18 +5,17 @@ namespace App\Controller;
 use App\Model\Profile;
 use App\Model\ProfileCard;
 use App\Service\User\ProfileManager;
-use Bolt\Entity\Content;
 use Bolt\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class ProfileController extends AbstractController
 {
     public function __construct(
-        private ProfileManager $profileManager
+        private readonly ProfileManager $profileManager
     ) {
     }
 

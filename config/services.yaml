@@ -189,7 +189,9 @@ services:
         class: Jasny\Twig\ArrayExtension
         tags:
             - { name: twig.extension }
-
-    Bolt\Api\ContentDataPersister:
-        decorates: 'api_platform.doctrine.orm.data_persister'
+# not sure what this does or if its required, but symfony 7 doesn't like it:
+#   The service "Bolt\Api\ContentDataPersister" has a dependency on a non-existent service 
+#   "api_platform.doctrine.orm.data_persister".  
+#    Bolt\Api\ContentDataPersister:
+#        decorates: 'api_platform.doctrine.orm.data_persister'
 

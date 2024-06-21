@@ -7,13 +7,14 @@ use Bolt\Repository\UserRepository as BaseUserRepository;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
 
 class UserProvider extends BaseUserRepository implements UserProviderInterface, PasswordUpgraderInterface, UserLoaderInterface
 {
-    public function refreshUser(UserInterface $user): ?UserInterface
+    public function refreshUser(UserInterface $user): UserInterface
     {
         if (!$user instanceof User) {
             throw new UnsupportedUserException(sprintf('Invalid user class "%s".', get_class($user)));
@@ -39,13 +40,22 @@ class UserProvider extends BaseUserRepository implements UserProviderInterface, 
         return User::class === $class || is_subclass_of($class, User::class);
     }
 
-    public function loadUserByIdentifier(string $identifier): ?User
+    public function loadUserByIdentifier(string $identifier): UserInterface
     {
         return $this->findOneByCredentials($identifier);
     }
 
-    public function loadUserByUsername(string $username): ?User
+    public function loadUserByUsername(string $username): ?UserInterface
     {
         return $this->loadUserByIdentifier($username);
+    }
+
+    public function upgradePassword(PasswordAuthenticatedUserInterface $user, string $newHashedPassword): void
+    {
+        // set the new hashed password on the User object
+        $user->setPassword($newHashedPassword);
+
+        // execute the queries on the database
+        $this->getEntityManager()->flush();
     }
 }

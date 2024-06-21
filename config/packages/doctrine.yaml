@@ -27,7 +27,7 @@ doctrine:
                 alias: App
             Bolt:
                 is_bundle: false
-                type: annotation
+                type: attribute
                 dir: '%kernel.project_dir%/vendor/bolt/core/src/Entity'
                 prefix: 'Bolt\Entity'
                 alias: Bolt
