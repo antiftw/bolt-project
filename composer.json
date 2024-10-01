@@ -1,8 +1,6 @@
 {
-    "name": "bolt/project",
     "type": "project",
-    "description": "Bolt 5 standard project skeleton",
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
         "php": "^8.1",
         "bobdenotter/configuration-notices": "dev-master",

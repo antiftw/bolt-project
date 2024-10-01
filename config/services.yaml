@@ -192,6 +192,8 @@ services:
 # not sure what this does or if its required, but symfony 7 doesn't like it:
 #   The service "Bolt\Api\ContentDataPersister" has a dependency on a non-existent service 
 #   "api_platform.doctrine.orm.data_persister".  
-#    Bolt\Api\ContentDataPersister:
-#        decorates: 'api_platform.doctrine.orm.data_persister'
+    Bolt\Api\ContentDataPersister:
+        #decorated: 'api_platform.state_processor.write'
 
+    ApiPlatform\State\ProcessorInterface: '@api_platform.state_processor.write'
+    Doctrine\Persistence\Mapping\Driver\MappingDriver: '@doctrine.orm.default_attribute_metadata_driver'
