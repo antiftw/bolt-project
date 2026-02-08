@@ -2,6 +2,9 @@ name: Continuous Integration
 
 on: [pull_request]
 
+env:
+  COMPOSER_CACHE_DIR: /tmp/composer-cache
+
 jobs:
 
   test-install-with-composer-and-sqlite:
@@ -18,20 +21,26 @@ jobs:
       fail-fast: true
       matrix:
         php-versions:
-          - '7.4'
-        tools:
-          - 'composer:2'
+          - '8.2'
+          - '8.3'
+          - '8.4'
     timeout-minutes: 5
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v4
     - name: Setup PHP, extensions and composer with shivammathur/setup-php
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php-versions }}
         extensions: intl, zip, gd, exif, pdo, iconv, pcntl, mbstring, fileinfo, posix
-        tools: ${{ matrix.tools }}
+        coverage: none
+        tools: composer, symfony-cli
       env:
-        update: true
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    - name: Cache Composer dependencies
+      uses: actions/cache@v4
+      with:
+        path: ${{ env.COMPOSER_CACHE_DIR }}
+        key: ${{ runner.os }}-${{ matrix.php-version }}-${{ hashFiles('**/composer.json') }}
     - name: Install Symfony Flex
       run: |
         composer global config --no-plugins allow-plugins.symfony/flex true
@@ -48,8 +57,7 @@ jobs:
         php bin/console bolt:info
     - name: Check HTTP reachability
       run: |
-        wget https://get.symfony.com/cli/installer -O - | bash
-        /home/runner/.symfony5/bin/symfony serve --daemon --no-tls
+        symfony serve --daemon --no-tls
         echo "Check => http://localhost:8000" && curl -fkI http://localhost:8000
         echo "Check => http://localhost:8000/bolt" && curl -fkI http://localhost:8000/bolt
     - name: Validate composer.json
@@ -62,25 +70,25 @@ jobs:
       run: composer phpstan
 
   test-install-with-composer-and-mysql:
-    name: Install Bolt project with Composer (MySQL 5.7)
+    name: Install Bolt project with Composer (MySQL 8.0)
     runs-on: ubuntu-latest
     env:
       APP_ENV: dev
       APP_SECRET: KnR9FtX39zUT7Um8873wG2Rqv9nU7nve
       TRUSTED_PROXIES: 127.0.0.0/8
       TRUSTED_HOSTS: ^localhost$
-      DATABASE_URL: mysql://bolt:Q2ttiAeS6DT329c9@127.0.0.1:3306/bolt?serverVersion=5.7
+      DATABASE_URL: mysql://bolt:Q2ttiAeS6DT329c9@127.0.0.1:3306/bolt?serverVersion=8.0
       CORS_ALLOW_ORIGIN: ^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$
     services:
       mysql:
-        image: mysql:5.7
+        image: mysql:8.0
         env:
           MYSQL_DATABASE: bolt
           MYSQL_PASSWORD: Q2ttiAeS6DT329c9
           MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
           MYSQL_USER: bolt
         ports:
-        - 3306:3306
+          - 3306:3306
         options: >-
           --mount type=tmpfs,destination=/var/lib/mysql
           --health-cmd "mysqladmin ping"
@@ -91,20 +99,26 @@ jobs:
       fail-fast: true
       matrix:
         php-versions:
-          - '7.4'
-        tools:
-          - 'composer:2'
+          - '8.2'
+          - '8.3'
+          - '8.4'
     timeout-minutes: 5
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v4
     - name: Setup PHP, extensions and composer with shivammathur/setup-php
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php-versions }}
-        extensions: intl, pdo_mysql, zip, gd, exif, pdo, iconv, pcntl, mbstring, fileinfo, posix
-        tools: ${{ matrix.tools }}
+        extensions: intl, zip, gd, exif, pdo, iconv, pcntl, mbstring, fileinfo, posix
+        coverage: none
+        tools: composer, symfony-cli
       env:
-        update: true
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    - name: Cache Composer dependencies
+      uses: actions/cache@v4
+      with:
+        path: ${{ env.COMPOSER_CACHE_DIR }}
+        key: ${{ runner.os }}-${{ matrix.php-version }}-${{ hashFiles('**/composer.json') }}
     - name: Install Symfony Flex
       run: |
         composer global config --no-plugins allow-plugins.symfony/flex true
@@ -123,8 +137,7 @@ jobs:
         php bin/console bolt:info
     - name: Check HTTP reachability
       run: |
-        wget https://get.symfony.com/cli/installer -O - | bash
-        /home/runner/.symfony5/bin/symfony serve --daemon --no-tls
+        symfony serve --daemon --no-tls
         echo "Check => http://localhost:8000" && curl -fkI http://localhost:8000
         echo "Check => http://localhost:8000/bolt" && curl -fkI http://localhost:8000/bolt
     - name: Validate composer.json

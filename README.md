@@ -1,4 +1,4 @@
-Bolt 5 standard project skeleton
+Bolt standard project skeleton
 ================================
 
 Bolt CMS is an open source, adaptable platform for building and running modern websites. Built on PHP, Symfony and more. [Read the site](https://boltcms.io) for more info. 
@@ -13,7 +13,7 @@ Bolt CMS is an open source, adaptable platform for building and running modern w
 
 **Note**: Installing with composer and running the site on your local machine using the method described below is the preferred method of the Bolt core development team.
 
-You can set up a new Bolt 5 project, using the following command, replacing `myprojectname` with your desired project's name.
+You can set up a new Bolt project, using the following command, replacing `myprojectname` with your desired project's name.
 
 ```bash
 composer create-project bolt/project myprojectname
@@ -47,13 +47,7 @@ composer run post-create-project-cmd # Duplicate themes in the appropriate folde
 bin/console bolt:info # Verify Bolt installation
 ```
 
-Run Bolt using the built-in webserver, Symfony CLI or your own preferred webserver:
-
-```bash
-bin/console server:start
-```
-
-or…
+Run Bolt using Symfony CLI or your own preferred webserver:
 
 ```bash
 symfony server:start -d
@@ -175,7 +169,7 @@ docker-compose exec php composer lint # Launch ECS by the php container
 
 - [**PHPStan - PHP Static Analysis Tool**](https://github.com/phpstan/phpstan)
 
-[The `phpstan.neon` configuration file is located at the root of the cms project](./phpstan.neon)
+[The `phpstan.neon` configuration file is located at the root of the cms project](./phpstan.dist.neon)
 
 ```bash
 # With Composer
