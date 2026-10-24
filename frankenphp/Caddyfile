@@ -26,7 +26,11 @@ route {
 	root * /app/public
 	mercure {
 		# Transport to use (default to Bolt)
-		transport_url {$MERCURE_TRANSPORT_URL:bolt:///data/mercure.db}
+		transport bolt {
+			path /data/mercure.db
+		}
+		# Mercure 1.x: legacy publisher_jwt/subscriber_jwt need 0.x compatibility mode (TODO: migrate to issuer blocks)
+		protocol_version_compatibility 8
 		# Publisher JWT key
 		publisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT_ALG}
 		# Subscriber JWT key

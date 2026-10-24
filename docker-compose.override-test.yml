@@ -16,7 +16,7 @@ services:
       #  from the bind-mount for better performance by enabling the next line:
       #- /app/vendor
     environment:
-      MERCURE_EXTRA_DIRECTIVES: demo
+      MERCURE_EXTRA_DIRECTIVES: playground
       # See https://xdebug.org/docs/all_settings#mode
       SERVER_NAME: :80
       MERCURE_URL: ${CADDY_MERCURE_URL:-http://app.local/.well-known/mercure}
