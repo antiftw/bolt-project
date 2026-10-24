@@ -26,7 +26,8 @@ set -euo pipefail
 cd "$1"
 TAG=$2
 
-dc() { docker compose --env-file .env.docker.local -f docker-compose.yml -f docker-compose.prod.yml "$@" 2> >(grep -v 'attribute `version` is obsolete' >&2); }
+# </dev/null: this script itself arrives on stdin, docker must not eat the rest of it
+dc() { docker compose --env-file .env.docker.local -f docker-compose.yml -f docker-compose.prod.yml "$@" </dev/null 2> >(grep -v 'attribute `version` is obsolete' >&2); }
 
 echo "==> Backing up database"
 mkdir -p ~/backups
